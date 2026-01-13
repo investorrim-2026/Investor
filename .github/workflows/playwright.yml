@@ -1,0 +1,61 @@
+name: Playwright E2E
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install root deps
+        run: npm ci
+
+      - name: Install backend deps & generate prisma client
+        run: |
+          cd backend
+          npm ci
+          npx prisma generate
+
+      - name: Apply DB schema (SQLite)
+        run: |
+          cd backend
+          export DATABASE_URL=file:./dev.db
+          npx prisma migrate deploy || npx prisma db push
+
+      - name: Install frontend deps
+        run: |
+          cd frontend
+          npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Start backend
+        run: |
+          cd backend
+          export DATABASE_URL=file:./dev.db
+          export ENABLE_TEST_ROUTES=true
+          npm run start:dev &
+
+      - name: Start frontend
+        run: |
+          cd frontend
+          npm run dev &
+
+      - name: Wait for services
+        run: npx wait-on http://localhost:3000/api/health http://localhost:5173/
+
+      - name: Run Playwright tests
+        run: |
+          export ENABLE_TEST_ROUTES=true
+          npx playwright test --config=playwright.config.ts --reporter=list

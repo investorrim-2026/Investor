@@ -1,0 +1,23 @@
+{
+  "name": "rim",
+  "version": "1.0.0",
+  "description": "مستودع أولي لمشروع منصة استثمار تدعم: صناديق استثمار، عقارات، P2P، دخل ثابت، وتداول آلي.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "start:dev": "concurrently \"cd backend && npm run start:dev\" \"cd frontend && npm run dev\"",
+    "playwright:test": "cross-env ENABLE_TEST_ROUTES=true npx playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0"
+  }
+}

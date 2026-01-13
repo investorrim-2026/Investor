@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700">
+  <style> .title { font: bold 16px sans-serif } .label { font: 12px sans-serif; fill:#333 } .rect { fill:#f5f7fb; stroke:#cbd5e1; } </style>
+  <!-- Dashboard -->
+  <rect class="rect" x="30" y="30" width="440" height="300" rx="8" />
+  <text class="title" x="50" y="55">لوحة المستخدم — Dashboard</text>
+  <text class="label" x="50" y="80">• رصيد إجمالي</text>
+  <text class="label" x="50" y="100">• أداء آخر 7 أيام</text>
+
+  <!-- Product Detail -->
+  <rect class="rect" x="520" y="30" width="440" height="300" rx="8" />
+  <text class="title" x="540" y="55">صفحة المنتج</text>
+  <text class="label" x="540" y="80">• وصف الصندوق/العقار</text>
+  <text class="label" x="540" y="100">• أداء/مخاطر</text>
+  <text class="label" x="540" y="120">• زر استثمار</text>
+
+  <!-- Invest Flow -->
+  <rect class="rect" x="30" y="360" width="440" height="300" rx="8" />
+  <text class="title" x="50" y="385">عملية استثمار</text>
+  <text class="label" x="50" y="410">1. اختيار المبلغ</text>
+  <text class="label" x="50" y="430">2. مراجعة الرسوم</text>
+  <text class="label" x="50" y="450">3. تأكيد (OTP / 2FA)</text>
+
+  <!-- KYC -->
+  <rect class="rect" x="520" y="360" width="440" height="300" rx="8" />
+  <text class="title" x="540" y="385">سير KYC</text>
+  <text class="label" x="540" y="410">• رفع مستندات</text>
+  <text class="label" x="540" y="430">• تحقق تلقائي/يدوي</text>
+  <text class="label" x="540" y="450">• حالة الطلب</text>
+</svg>

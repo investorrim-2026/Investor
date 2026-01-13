@@ -1,0 +1,26 @@
+# Node / JS
+node_modules/
+package-lock.json
+yarn.lock
+coverage/
+
+# Environment
+.env
+.env.local
+
+# Build outputs
+dist/
+build/
+
+# Editor settings
+.vscode/
+.idea/
+.DS_Store
+
+# Test artifacts
+test-results/
+
+# Misc
+*.log
+*.sqlite
+*.db
